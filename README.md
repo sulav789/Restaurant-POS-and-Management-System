@@ -32,3 +32,9 @@ npm start
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full schema, module layout, and architecture specification.
+
+
+_
+**
+Setup file - https://drive.google.com/file/d/19LGSy1fVzpwjcb5FTZ6MYIfPSDm8EGMU/view?usp=sharing
+**_
