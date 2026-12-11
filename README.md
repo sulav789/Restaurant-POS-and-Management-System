@@ -1,6 +1,6 @@
 # Restaurant POS & Management System (Single-Device Offline Prototype)
 
-A 100% offline-first desktop Restaurant Point of Sale (POS) and Management System built for the Nepalese hospitality market (fine dining, casual dining, cafes, fast food, bakeries), inspired by Swastik Restaurant POS workflows with an original implementation and UI.
+A 100% offline-first desktop Restaurant Point of Sale (POS) and Management System built for the Nepalese hospitality market (fine dining, casual dining, cafes, fast food, bakeries.
 
 ## Key Capabilities
 
