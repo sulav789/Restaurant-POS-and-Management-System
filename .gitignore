@@ -1,3 +1,19 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build/
+*/build/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.keystore
+*.jks
+keystore.properties
+
+# Node & Electron
 node_modules/
 dist/
 dist-electron/

@@ -46,6 +46,7 @@ export function PosPage({ initialTableId, editingOrderId, onClearPreset }: PosPa
   const [activeOrder, setActiveOrder] = useState<OrderDTO | null>(null);
   const [billingOpen, setBillingOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'catalog' | 'cart'>('catalog');
 
   // Variant/Add-on selection modal
   const [variantItem, setVariantItem] = useState<MenuItemDTO | null>(null);
@@ -306,8 +307,29 @@ export function PosPage({ initialTableId, editingOrderId, onClearPreset }: PosPa
     onClearPreset();
   }
 
+  const totalItemCount = useMemo(
+    () => cart.reduce((sum, l) => sum + l.quantity, 0),
+    [cart]
+  );
+
   return (
-    <div className="pos-layout">
+    <div className={`pos-layout ${mobileTab === 'cart' ? 'mobile-show-cart' : 'mobile-show-catalog'}`}>
+      <div className="pos-mobile-tabs">
+        <button
+          type="button"
+          className={`btn ${mobileTab === 'catalog' ? 'btn-primary' : ''}`}
+          onClick={() => setMobileTab('catalog')}
+        >
+          Menu Items
+        </button>
+        <button
+          type="button"
+          className={`btn ${mobileTab === 'cart' ? 'btn-primary' : ''}`}
+          onClick={() => setMobileTab('cart')}
+        >
+          Cart ({totalItemCount}) · {formatNpr(totals.totalAmount)}
+        </button>
+      </div>
       {/* Left: Categories, Search & Name+Price Food Grid (NO images, NO quick-order shortcuts) */}
       <div className="pos-catalog">
         <div className="card" style={{ padding: 12 }}>

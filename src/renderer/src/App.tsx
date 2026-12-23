@@ -6,13 +6,15 @@ import {
   Grid2x2,
   LayoutDashboard,
   LogOut,
+  Menu,
   Moon,
   Settings,
   ShoppingCart,
   Sun,
   Users,
   Utensils,
-  Wallet
+  Wallet,
+  X
 } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { ErrorBanner } from './components/ErrorBanner';
@@ -115,6 +117,7 @@ function MainShell() {
   const [activeNav, setActiveNav] = useState<NavKey>('pos');
   const [presetTableId, setPresetTableId] = useState<number | null>(null);
   const [editingOrderId, setEditingOrderId] = useState<number | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (navItems.length === 0) return;
@@ -140,13 +143,42 @@ function MainShell() {
   }
 
   const currentNavLabel = navItems.find((n) => n.key === activeNav)?.label ?? 'Restaurant POS';
+  const bottomNavItems = navItems.slice(0, 4);
+
+  function selectNav(key: NavKey) {
+    clearError();
+    if (key !== 'pos') {
+      setPresetTableId(null);
+      setEditingOrderId(null);
+    }
+    setActiveNav(key);
+    setMobileMenuOpen(false);
+  }
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand-box">
-          <div className="brand-title">{settings?.restaurantName || 'Restaurant POS'}</div>
-          <div className="brand-subtitle">Offline Single-Device POS</div>
+      {mobileMenuOpen ? (
+        <div
+          className="mobile-drawer-backdrop"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      ) : null}
+
+      <aside className={`sidebar ${mobileMenuOpen ? 'open' : ''}`}>
+        <div className="brand-box row-between">
+          <div>
+            <div className="brand-title">{settings?.restaurantName || 'Restaurant POS'}</div>
+            <div className="brand-subtitle">Offline Single-Device POS</div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-sm mobile-only-btn"
+            aria-label="Close navigation"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <X size={16} />
+          </button>
         </div>
 
         <nav className="nav-list" aria-label="Primary Navigation">
@@ -155,14 +187,7 @@ function MainShell() {
               key={item.key}
               type="button"
               className={`nav-item ${activeNav === item.key ? 'active' : ''}`}
-              onClick={() => {
-                clearError();
-                if (item.key !== 'pos') {
-                  setPresetTableId(null);
-                  setEditingOrderId(null);
-                }
-                setActiveNav(item.key);
-              }}
+              onClick={() => selectNav(item.key)}
             >
               {item.icon}
               <span>{item.label}</span>
@@ -192,9 +217,19 @@ function MainShell() {
 
       <div className="main-area">
         <header className="topbar">
-          <div className="topbar-title">{currentNavLabel}</div>
+          <div className="row-wrap" style={{ gap: 8 }}>
+            <button
+              type="button"
+              className="btn btn-sm mobile-only-btn"
+              aria-label="Open menu"
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <Menu size={18} />
+            </button>
+            <div className="topbar-title">{currentNavLabel}</div>
+          </div>
           <div className="topbar-actions">
-            <span className="badge badge-neutral">Currency: NPR</span>
+            <span className="badge badge-neutral hide-xs">Currency: NPR</span>
             <span className="badge badge-neutral">{user.role}</span>
           </div>
         </header>
@@ -243,6 +278,28 @@ function MainShell() {
           {activeNav === 'settings' ? <SettingsPage /> : null}
           {activeNav === 'backup' ? <BackupPage /> : null}
         </main>
+
+        <nav className="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+          {bottomNavItems.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`mobile-bottom-btn ${activeNav === item.key ? 'active' : ''}`}
+              onClick={() => selectNav(item.key)}
+            >
+              {item.icon}
+              <span>{item.label.split(' ')[0]}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`mobile-bottom-btn ${mobileMenuOpen ? 'active' : ''}`}
+            onClick={() => setMobileMenuOpen(true)}
+          >
+            <Menu size={17} />
+            <span>More</span>
+          </button>
+        </nav>
       </div>
     </div>
   );

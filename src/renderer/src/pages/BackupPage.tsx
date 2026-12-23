@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { DatabaseBackup, FolderOpen, HardDriveDownload, RotateCcw } from 'lucide-react';
 import type { BackupRecordDTO } from '../../../shared/types';
 import { useApp } from '../context/AppContext';
@@ -16,6 +16,7 @@ export function BackupPage() {
   const [busy, setBusy] = useState(false);
   const [confirmRestorePath, setConfirmRestorePath] = useState<string | null>(null);
   const [restoreFromFilePrompt, setRestoreFromFilePrompt] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   async function loadBackups() {
     try {
@@ -55,6 +56,11 @@ export function BackupPage() {
   }
 
   async function handleConfirmedRestore() {
+    if (!confirmRestorePath && window.posApi.backup.restoreFromContent) {
+      setRestoreFromFilePrompt(false);
+      fileInputRef.current?.click();
+      return;
+    }
     setBusy(true);
     try {
       const target = confirmRestorePath ?? undefined;
@@ -72,8 +78,34 @@ export function BackupPage() {
     }
   }
 
+  async function handleMobileFilePicked(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !window.posApi.backup.restoreFromContent) return;
+    setBusy(true);
+    try {
+      const text = await file.text();
+      const ok = await window.posApi.backup.restoreFromContent(text, file.name);
+      if (ok) {
+        await refreshBootstrap();
+        await loadBackups();
+      }
+    } catch (err) {
+      reportError(err, 'database');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="stack-md">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json,.posbackup,application/json"
+        style={{ display: 'none' }}
+        onChange={(e) => void handleMobileFilePicked(e)}
+      />
       <div className="card">
         <div className="row-between">
           <div>

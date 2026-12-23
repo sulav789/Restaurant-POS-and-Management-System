@@ -87,5 +87,6 @@ exports.posApi = {
         restore: (backupFilePath) => invoke('backup:restore', backupFilePath)
     }
 };
+electron_1.contextBridge.exposeInMainWorld('__isElectronPos', true);
 electron_1.contextBridge.exposeInMainWorld('posApi', exports.posApi);
 //# sourceMappingURL=index.js.map

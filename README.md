@@ -32,3 +32,44 @@ npm start
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full schema, module layout, and architecture specification.
+
+## Android Application (Capacitor)
+
+The project also supports a completely independent, offline-first **Android** application using Capacitor 7 and native Android SQLite (`@capacitor-community/sqlite`). Windows Desktop and Android share the React frontend and `src/shared/` business logic, while maintaining separate local databases and platform adapters (`src/renderer/src/adapters/`).
+
+### Android Prerequisites
+- **Node.js LTS** (v20+ / v22+ / v26+)
+- **JDK 21** (`JAVA_HOME` pointing to JDK 21)
+- **Android SDK** (`ANDROID_HOME` with Platform API 35 and Build Tools 35.0.0)
+
+### Android Build & APK Commands
+
+```powershell
+# Build the React frontend and sync Capacitor assets into android/
+npm run android:build
+
+# Sync Capacitor configuration/plugins without rebuilding frontend
+npm run android:sync
+
+# Open the native Android project in Android Studio
+npm run android:open
+
+# Run on a connected Android device or emulator
+npm run android:run
+
+# Build the debug APK directly
+npm run android:apk
+```
+
+Debug APK output:
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+### Release Signing
+To build a signed release APK/AAB, create `android/keystore.properties` (excluded from version control) with:
+```properties
+storeFile=path/to/your-release.keystore
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=YOUR_KEY_ALIAS
+keyPassword=YOUR_KEY_PASSWORD
+```
+Then run `cd android && .\gradlew.bat assembleRelease`.

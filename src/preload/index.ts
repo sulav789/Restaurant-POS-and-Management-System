@@ -21,6 +21,7 @@ import type {
   UserPermissions,
   UserRole
 } from '../shared/types';
+import type { PosApi } from '../shared/api';
 import type { IpcResult } from '../main/ipc/registerHandlers';
 
 async function invoke<T>(channel: string, ...args: unknown[]): Promise<T> {
@@ -37,7 +38,7 @@ async function invoke<T>(channel: string, ...args: unknown[]): Promise<T> {
   return res.data;
 }
 
-export const posApi = {
+export const posApi: PosApi = {
   auth: {
     getSetupStatus: () =>
       invoke<{ setupCompleted: boolean; userCount: number }>('auth:getSetupStatus'),
@@ -229,6 +230,7 @@ export const posApi = {
   }
 };
 
-export type PosApi = typeof posApi;
+export type { PosApi };
 
+contextBridge.exposeInMainWorld('__isElectronPos', true);
 contextBridge.exposeInMainWorld('posApi', posApi);
