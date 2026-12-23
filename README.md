@@ -1,75 +1,448 @@
-# Restaurant POS & Management System (Single-Device Offline Prototype)
+# Restaurant POS & Management System
 
-A 100% offline-first desktop Restaurant Point of Sale (POS) and Management System built for the Nepalese hospitality market (fine dining, casual dining, cafes, fast food, bakeries), inspired by Swastik Restaurant POS workflows with an original implementation and UI.
+**An Offline-First Point of Sale & Restaurant Management Application for Windows and Android.**
 
-## Key Capabilities
+A modern restaurant management solution designed for Nepalese restaurants, cafes, bakeries, and other food businesses. Built with React, TypeScript, Electron, Capacitor, and SQLite, with a focus on offline functionality, reliable local data storage, and practical restaurant workflows.
 
-- **Single-Device Offline SQLite Persistence:** Uses Node/Electron built-in SQLite (`node:sqlite`) in WAL mode with foreign keys and `BEGIN IMMEDIATE` ACID transactions—zero internet, cloud, or external server dependencies.
-- **First-Time Setup & Secure Local Auth:** One-time Admin setup with salted `scrypt` hashed passwords and numeric PINs (`4–6` digits). Supports Quick PIN login, Username + Password login, four roles (`Admin`, `Manager`, `Cashier`, `Waiter`), and per-user granular permissions.
-- **POS & Kitchen Workflow:** Dine-in & Takeaway ordering with separate pricing, manual item search, category filtering, item sizes & add-ons, names-and-prices-only item cards, optional customer name/phone, editing pending orders before sending to kitchen, manual Send to Kitchen, status tracking (`pending`, `preparing`, `completed`, `cancelled`), and unique `YYYYMMDD-NNN` daily order numbers.
-- **Visual Table Management:** Color-coded table statuses (`Available`, `Occupied`, `Reserved` display), configurable table count, table CRUD, order transfer across tables, and order merging across tables.
-- **Billing, Split Bills & Receipts:** Discount authorization (with Manager/Admin PIN override), equal & item-level split bills, split payments across Cash, Fonepay QR, eSewa QR, and Khalti QR (manual staff confirmation), exact-sum validation, fixed-layout PDF invoice generation, and `58mm`/`80mm` thermal receipt printing & reprinting.
-- **Reports, Analytics & Cash Balance:** Fixed Management Dashboard, Daily/Weekly/Monthly reports, SVG sales & payment charts, `.xlsx` Excel and `.pdf` exports, and basic opening/expected/closing cash balance tracking.
-- **Backup & Restore:** Automatic daily local backups, manual backups, integrity verification (`PRAGMA integrity_check`), pre-restore safety snapshot, and confirmation-gated restore.
+<p align="center">
+  **Windows Desktop · Android · Offline-First**
+</p>
 
-## Running & Testing
+---
 
-```powershell
-# Install dependencies
+## Overview
+
+Restaurant POS & Management System is a locally operated Point of Sale application that helps restaurants manage orders, tables, billing, payments, reports, employees, and daily operations.
+
+The project supports two independent applications:
+
+- **Windows Desktop:** Built with Electron and SQLite.
+- **Android:** Built with Capacitor and native SQLite.
+
+Both platforms share the React frontend and reusable business logic while maintaining separate local databases. This allows each application to operate independently without requiring an internet connection or cloud service.
+
+> **Note:** Windows–Android synchronization is not currently implemented. Both applications operate independently.
+
+---
+
+## Features
+
+### Point of Sale & Order Management
+- Dine-in and takeaway ordering.
+- Fast menu search and category filtering.
+- Configurable item sizes and add-ons.
+- Separate dine-in and takeaway prices.
+- Order editing before sending to the kitchen.
+- Manual Send to Kitchen workflow.
+- Order status management.
+- Unique daily order numbering.
+- Order transfer between tables.
+- Order merging across tables.
+
+### Table Management
+- Visual restaurant table management.
+- Configurable table count.
+- Create, edit, and delete tables.
+- Table status indicators.
+- Available, occupied, and reserved display statuses.
+- Assign and transfer orders between tables.
+
+### Billing & Payments
+- Full and split billing.
+- Equal and item-based bill splitting.
+- Discount management with authorization.
+- Split payments.
+- Cash payments.
+- Fonepay QR payments.
+- eSewa QR payments.
+- Khalti QR payments.
+- Manual payment confirmation.
+- PDF invoice generation.
+- Receipt printing and reprinting.
+
+**Note:** QR payment methods currently rely on manual staff confirmation; automatic payment gateway verification is not included.
+
+### Reports & Analytics
+- Management dashboard.
+- Daily sales reports.
+- Weekly sales reports.
+- Monthly sales reports.
+- Sales and payment analytics.
+- Graphical reporting.
+- PDF report exports.
+- Excel (`.xlsx`) exports.
+
+### Cash Management
+- Opening cash balance.
+- Expected cash balance.
+- Closing cash balance.
+- Cash variance tracking.
+
+### User Management & Security
+- First-time administrator setup.
+- Username and password authentication.
+- Quick PIN login.
+- Four user roles:
+  - Admin
+  - Manager
+  - Cashier
+  - Waiter
+- Role-based access control.
+- Granular permissions.
+- Locally stored password and PIN hashes.
+
+### Backup & Restore
+- Automatic local backups.
+- Manual backup creation.
+- Database integrity verification.
+- Backup history.
+- Restore confirmation.
+- Safety snapshot before restoring.
+
+### Offline Functionality
+- Local database storage.
+- No mandatory cloud account.
+- No external server dependency.
+- Independent operation on Windows and Android.
+
+---
+
+## Screenshots
+
+Screenshots will be added as the application interface is finalized.
+
+<!-- Add your screenshots here. Example:
+
+### Windows Desktop
+
+![Dashboard](screenshots/desktop-dashboard.png)
+
+![POS Interface](screenshots/desktop-pos.png)
+
+### Android
+
+![Android Dashboard](screenshots/android-dashboard.png)
+
+![Android POS](screenshots/android-pos.png)
+
+-->
+
+---
+
+## Platforms & Architecture
+
+| Component | Windows Desktop | Android |
+|---|---|---|
+| Frontend | React + TypeScript | React + TypeScript |
+| Runtime | Electron | Capacitor |
+| Database | SQLite (`node:sqlite`) | Native SQLite |
+| Storage | Local | Local |
+| Internet required | No | No |
+| Cloud synchronization | Not implemented | Not implemented |
+
+### Architecture Overview
+
+```text
+              Shared Application Code
+                       |
+              React + TypeScript
+                       |
+             Shared Business Logic
+                       |
+             Platform Adapter Layer
+                  /         \
+                 /           \
+        Windows Desktop      Android
+             |                 |
+          Electron          Capacitor
+             |                 |
+       SQLite Database    Native SQLite
+             |                 |
+       Windows Data       Android Data
+```
+
+Each platform maintains its own database and local application data. Changes made on one platform do not automatically appear on the other.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TypeScript | Application logic and type safety |
+| Vite | Frontend build tooling |
+| Electron | Windows desktop runtime |
+| Capacitor 7 | Android runtime |
+| SQLite | Local database |
+| `@capacitor-community/sqlite` | Android SQLite integration |
+| ExcelJS | Excel exports |
+| PDFKit / jsPDF | PDF generation |
+| Lucide React | Icons |
+| Node.js | Desktop services and development tooling |
+| Gradle | Android build system |
+
+---
+
+## Project Structure
+
+```text
+Restaurant-POS-and-Management-System/
+│
+├── android/                  # Native Android project
+│
+├── src/
+│   ├── main/                 # Electron main process and services
+│   ├── preload/              # Electron preload and IPC bridge
+│   ├── shared/               # Shared types and business logic
+│   └── renderer/             # React application
+│       └── src/
+│           ├── adapters/     # Platform-specific adapters
+│           ├── components/   # Reusable UI components
+│           ├── pages/        # Application pages
+│           └── context/      # Application contexts
+│
+├── tests/                    # Automated tests
+│
+├── package.json
+├── capacitor.config.ts
+├── ARCHITECTURE.md
+├── README.md
+└── .gitignore
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js LTS
+- npm
+- Git
+
+For Android development:
+
+- JDK 21
+- Android Studio
+- Android SDK
+- Android Platform API 35
+- Android Build Tools 35
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/sulav789/Restaurant-POS-and-Management-System.git
+
+cd Restaurant-POS-and-Management-System
+```
+
+### Install Dependencies
+
+```bash
 npm install
+```
 
-# Type-check Main, Preload, and Renderer
-npm run typecheck
+---
 
-# Build Electron main/preload + Vite React renderer
-npm run build
+## Windows Desktop
 
-# Run automated Stage 1–6 integration tests against SQLite
-npm test
+### Run in Development / Local Environment
 
-# Launch the desktop application
+```bash
 npm start
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full schema, module layout, and architecture specification.
+### Type Checking
 
-## Android Application (Capacitor)
+```bash
+npm run typecheck
+```
 
-The project also supports a completely independent, offline-first **Android** application using Capacitor 7 and native Android SQLite (`@capacitor-community/sqlite`). Windows Desktop and Android share the React frontend and `src/shared/` business logic, while maintaining separate local databases and platform adapters (`src/renderer/src/adapters/`).
+### Run Tests
 
-### Android Prerequisites
-- **Node.js LTS** (v20+ / v22+ / v26+)
-- **JDK 21** (`JAVA_HOME` pointing to JDK 21)
-- **Android SDK** (`ANDROID_HOME` with Platform API 35 and Build Tools 35.0.0)
+```bash
+npm test
+```
 
-### Android Build & APK Commands
+### Build Application
 
-```powershell
-# Build the React frontend and sync Capacitor assets into android/
+```bash
+npm run build
+```
+
+### Create Windows Installer
+
+```bash
+npm run dist
+```
+
+The generated installer is saved in the `release/` directory.
+
+---
+
+## Android
+
+The Android application uses Capacitor and native SQLite for independent offline operation.
+
+### Build Android Application
+
+```bash
 npm run android:build
+```
 
-# Sync Capacitor configuration/plugins without rebuilding frontend
+### Synchronize Capacitor
+
+```bash
 npm run android:sync
+```
 
-# Open the native Android project in Android Studio
+### Open Android Studio
+
+```bash
 npm run android:open
+```
 
-# Run on a connected Android device or emulator
+### Run on Android Device or Emulator
+
+```bash
 npm run android:run
+```
 
-# Build the debug APK directly
+### Generate Debug APK
+
+```bash
 npm run android:apk
 ```
 
-Debug APK output:
-`android/app/build/outputs/apk/debug/app-debug.apk`
+Default debug APK location:
 
-### Release Signing
-To build a signed release APK/AAB, create `android/keystore.properties` (excluded from version control) with:
-```properties
-storeFile=path/to/your-release.keystore
-storePassword=YOUR_STORE_PASSWORD
-keyAlias=YOUR_KEY_ALIAS
-keyPassword=YOUR_KEY_PASSWORD
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
 ```
-Then run `cd android && .\gradlew.bat assembleRelease`.
+
+### Android Release Build
+
+A signed release APK or Android App Bundle (AAB) can be generated using Android Studio or Gradle after configuring a private signing keystore.
+
+**Important:** Never commit your keystore, signing passwords, or private credentials to GitHub.
+
+---
+
+## Testing & Reliability
+
+The project includes automated tests for important application functionality, including:
+
+- Authentication.
+- User permissions.
+- Menu and table management.
+- Order management.
+- Billing calculations.
+- Split payments.
+- Reports and cash management.
+- Database backup and restore.
+
+Run the available test suite:
+
+```bash
+npm test
+```
+
+Run TypeScript checks:
+
+```bash
+npm run typecheck
+```
+
+---
+
+## Roadmap
+
+The following items represent potential future development. They are not all implemented features.
+
+- [x] Windows desktop application.
+- [x] Android application.
+- [x] Offline-first architecture.
+- [x] Independent local databases.
+- [x] Shared frontend and business logic.
+- [ ] Windows–Android companion mode.
+- [ ] Local network communication.
+- [ ] Secure device pairing and authentication.
+- [ ] Cross-device data synchronization.
+- [ ] Synchronization conflict handling.
+- [ ] Optional remote connectivity.
+- [ ] Additional restaurant management modules.
+
+### Future Windows–Android Companion Mode
+
+The planned companion architecture will allow Android devices to connect to a Windows-hosted POS service.
+
+The intended design is:
+
+- Windows remains the primary database owner.
+- Android connects through an authenticated API.
+- Initial connectivity is planned over the same local Wi-Fi network.
+- Synchronization and offline queue handling will be developed separately.
+- Standalone Android functionality will remain available.
+
+---
+
+## Current Limitations
+
+The current project focuses on standalone, offline restaurant operations.
+
+The following are not currently included:
+
+- Automatic Windows–Android synchronization.
+- Cloud database or cloud backup.
+- Multi-branch management.
+- Automatic payment gateway verification.
+- Inventory and ingredient tracking.
+- Supplier and purchase management.
+- Payroll management.
+- Online ordering and delivery integration.
+
+These limitations may change in future versions.
+
+---
+
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+If you find an issue:
+
+1. Check whether the issue has already been reported.
+2. Open a GitHub Issue.
+3. Include a clear description of the problem.
+4. Include reproduction steps where possible.
+5. Mention whether the issue occurs on Windows, Android, or both.
+
+For significant changes, discuss the proposed implementation before submitting a pull request.
+
+---
+
+## License
+
+No open-source license has currently been selected for this repository.
+
+Until a license is added, all rights remain with the copyright holder. Public availability does not automatically grant permission to reuse, distribute, or modify the source code.
+
+---
+
+## Author
+
+**Sulav Thakur**
+
+Developer & Creative Technologist
+
+- GitHub: [@sulav789](https://github.com/sulav789)
+- Project Repository: [Restaurant POS & Management System](https://github.com/sulav789/Restaurant-POS-and-Management-System)
+
+---
+
+<p align="center">
+  **Restaurant POS & Management System**
+  
+  Built with a focus on simplicity, reliability, and offline-first restaurant operations.
+</p>
