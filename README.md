@@ -1,12 +1,21 @@
-# Restaurant POS & Management System
+<div align="center">
 
-**An Offline-First Point of Sale & Restaurant Management Application for Windows and Android.**
+<img src="docs/banner.svg" alt="Restaurant POS & Management System" width="100%" />
 
-A modern restaurant management solution designed for Nepalese restaurants, cafes, bakeries, and other food businesses. Built with React, TypeScript, Electron, Capacitor, and SQLite, with a focus on offline functionality, reliable local data storage, and practical restaurant workflows.
+**Offline-first point of sale for restaurants, cafes and bakeries in Nepal**
 
-<p align="center">
-  **Windows Desktop · Android · Offline-First**
-</p>
+[![Download](https://img.shields.io/badge/Download-Windows_%26_Android-16a34a?style=for-the-badge)](https://restoposweb.vercel.app/)
+[![Releases](https://img.shields.io/badge/View-Releases-1f2937?style=for-the-badge&logo=github)](https://github.com/sulav789/Restaurant-POS-and-Management-System/releases)
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-7-119EFF?logo=capacitor&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)
+
+[Features](#features) · [Getting started](#getting-started) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+</div>
 
 ---
 
@@ -217,7 +226,7 @@ Restaurant-POS-and-Management-System/
 
 ### Prerequisites
 
-- Node.js LTS
+- Node.js 24 or later
 - npm
 - Git
 
@@ -442,7 +451,6 @@ Developer & Creative Technologist
 ---
 
 <p align="center">
-  **Restaurant POS & Management System**
-  
-  Built with a focus on simplicity, reliability, and offline-first restaurant operations.
+  <strong>Restaurant POS &amp; Management System</strong><br />
+  Built for simple, reliable, offline restaurant operations.
 </p>
