@@ -450,11 +450,17 @@ Developer & Creative Technologist
 
 ---
 
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
 <p align="center">
   <strong>Restaurant POS &amp; Management System</strong><br />
   Built for simple, reliable, offline restaurant operations.
 </p>
+
+
+## License
+
+Copyright (c) 2026 Sulav Thakur.
+
+You are free to use, copy, modify, distribute, and use this software for personal or commercial purposes, subject to the terms and conditions of the MIT License.
+
+See the LICENSE file for details.
+[LICENSE](LICENSE)
