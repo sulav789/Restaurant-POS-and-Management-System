@@ -454,3 +454,7 @@ Developer & Creative Technologist
   <strong>Restaurant POS &amp; Management System</strong><br />
   Built for simple, reliable, offline restaurant operations.
 </p>
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
